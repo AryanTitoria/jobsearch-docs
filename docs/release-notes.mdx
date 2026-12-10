@@ -1,0 +1,20 @@
+---
+title: Release notes
+description: Features and migration guidance for JobSearch v2.0.0.
+---
+
+## JobSearch v2.0.0 · 22 November 2026
+
+This release introduces the Django JobSearch web platform in the repository previously used for the JobHunt CLI.
+
+- Search for jobs and internships through a questionnaire and supported public job sources.
+- Register separate accounts and keep viewed, saved, and applied status private.
+- Compare master resumes with an individual posting and create a factual draft with source references, gaps, and conflict details.
+- Use optional hosted AI for additional review and wording help, with account consent and application budgets.
+- Run a local SQLite demo or configure the included Docker and PostgreSQL services.
+
+### Upgrade from JobHunt
+
+Follow the [installation manual](installation.mdx) to set up a fresh environment. Create a new `.env` and configure your own credentials. The v2.0.0 release removes the old scheduled email digest and does not import the legacy runtime database automatically. Keep any legacy data you still need before switching environments.
+
+[JobSearch v2.0.0 source](https://github.com/AryanTitoria/JobHunt/tree/jobsearch-v2.0.0) · [JobHunt legacy source](https://github.com/AryanTitoria/JobHunt/tree/jobhunt-legacy)

@@ -1,0 +1,32 @@
+---
+title: Installation manual
+description: Install Python dependencies and start the JobSearch app.
+---
+
+These steps install the **JobSearch application**. Use Python 3.11 or newer, Git, and a terminal. Open the directory that contains `manage.py`.
+
+## Install the v2.0.0 release
+
+```powershell
+git clone --branch jobsearch-v2.0.0 https://github.com/AryanTitoria/JobHunt.git JobSearch
+cd JobSearch
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+On macOS or Linux, use `python3 -m venv .venv`, `.venv/bin/python` in place of the Windows executable, and `cp .env.example .env`. Keep an existing `.env` when reinstalling.
+
+## Start the demo
+
+```powershell
+.\.venv\Scripts\python.exe run.py --demo
+```
+
+Open `http://127.0.0.1:8000`. The demo banner confirms the application is serving fictional data. By default, demo data is stored under `data/demo/`. The launcher applies migrations and starts the web service and both worker lanes. Stop it with **Ctrl+C**.
+
+## Switch to live discovery
+
+Stop the demo, then run the same launcher command without `--demo`. Open the local URL again and create an account if you are using a fresh live database. Public feeds can run without search keys. An administrator can enable web discovery and hosted AI separately. See the [administrator guide](administrator-guide.mdx).
+
+For startup errors, see [Troubleshooting](troubleshooting.mdx#the-local-site-does-not-open).

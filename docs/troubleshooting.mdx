@@ -1,0 +1,26 @@
+---
+title: Troubleshooting guide
+description: Diagnose startup, discovery, resume upload, and hosted AI issues.
+---
+
+## The local site does not open
+
+Confirm the terminal is still running the launcher. If port 8000 is in use, run `.\.venv\Scripts\python.exe run.py --demo --port 8001` and open `http://127.0.0.1:8001`. If imports fail, reinstall `requirements.txt` using the same virtual environment.
+
+## Search returns few or no opportunities
+
+Check opportunity type, location, and remote preferences. Enable unspecified experience or work arrangement if those listings fit your search. In demo mode, broaden filters to match the fictional inventory. In live mode, check **Job sources** for collection status. Operators can inspect **Sources** and **Tasks** in Django admin. Try again after collection finishes.
+
+## A resume uploads with little or no text
+
+Open the PDF and try selecting a sentence. If it is an image-only scan, use OCR or upload a text-based version. Make sure the file is in a supported format and no larger than 5 MB.
+
+## A hosted AI review stays pending or fails
+
+Check that hosted AI is enabled in **Profile & preferences**. Operators should inspect the interactive worker, task status, provider configuration, and available quota. A failed resume composition offers **Retry AI composition** subject to its cooldown. Use the available factual draft or essential advice while the provider is unavailable.
+
+## An application link is closed or expired
+
+Confirm the status on the employer's page. JobSearch uses the most recent available source observations, and employer sites can close vacancies between collections.
+
+When requesting help, include the app version, demo or live mode, time of failure, and the displayed error. Remove credentials and resume content from logs you share.

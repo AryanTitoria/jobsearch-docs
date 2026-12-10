@@ -1,0 +1,40 @@
+---
+title: Administrator guide
+description: Operate workers, configure sources, and administer JobSearch.
+---
+
+## Open Django administration
+
+From the installed app, run the following command using its Python environment.
+
+```powershell
+.\.venv\Scripts\python.exe manage.py createsuperuser
+```
+
+Sign in to `http://127.0.0.1:8000/admin/`. Review **Sources** for last success, posting counts, and error messages. Use **Jobs** to inspect active and demo inventory, **Tasks** for queued and failed work, and **Provider healths** for hosted-provider status. Resume records are excluded from the admin interface.
+
+## Run the hosted services
+
+With Docker and Compose available, copy `.env.example` to `.env` if needed. Set `POSTGRES_PASSWORD` to a strong URL-safe value, then start the stack.
+
+```bash
+docker compose up --build -d
+docker compose ps -a
+docker compose logs --tail 100 web worker ai-worker
+```
+
+Expect the migration service to exit successfully and the database, web service, and both workers to keep running. The `worker` service handles collection. The `ai-worker` service handles interactive jobs. Before exposing the service externally, set `DEBUG=false`, set a unique `SECRET_KEY`, configure `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`, and use an HTTPS reverse proxy. Set `TRUST_PROXY_HTTPS=true` only when the trusted proxy controls the forwarded protocol header. Protect the PostgreSQL volume and back up its data.
+
+## Refresh shared inventory
+
+Schedule collection on the host at an interval appropriate for your configured sources. To run it once in Compose:
+
+```bash
+docker compose exec worker python manage.py collect_jobs
+```
+
+Set seed URLs and source options in `discovery.json`. Add Tavily or Brave credentials in the server environment if you want broader web discovery. Check source health after collection. A failed source check can leave previously collected inventory visible.
+
+## Configure a hosted model
+
+Set the provider order, one supported provider key, and its model ID in `.env`. Restart or recreate the app services so they receive the updated settings. Confirm that the interactive worker is running and that the test account has enabled hosted AI. Use the application budget settings to cap attempts. Provider billing and quotas are managed in the provider account.
